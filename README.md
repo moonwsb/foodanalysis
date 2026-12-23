@@ -1,10 +1,16 @@
 # Food Analysis
 
-**Scan a food label for gluten sources and sugar content.** Take a photo or pick one from your gallery, then review the findings alongside the image in a Flutter chat interface.
+*Developed in Spring 2026*
+
+Food Analysis is a Flutter app that helps people who avoid gluten or monitor their sugar intake read packaged food labels. Take a photo or choose one from your gallery to check for gluten sources, sugar content, or both.
 
 [Flutter app](app/) · [Python notebook](notebooks/food_analysis.ipynb) · [Setup](#getting-started) · [API example](#try-the-api)
 
-The scanner reads **Turkish and English** labels. The app displays explanations and detected terms in **Turkish**.
+## About the project
+
+A single package can spread important information across three places. The front may carry a “gluten-free” claim, the ingredient list names what went into the product, and the nutrition table gives the amount of sugar. I built Food Analysis to help readers compare these details and see which words or numbers led to each finding.
+
+The app sends the photo to a Python API, where EasyOCR reads **Turkish and English** text. The API combines machine learning with rules for interpreting ingredient names, label claims, and sugar quantities. The app then shows the findings in **Turkish** alongside the original photo, so readers can check the explanation against the package.
 
 ## What the scanner checks
 
