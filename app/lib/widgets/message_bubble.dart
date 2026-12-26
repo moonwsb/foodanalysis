@@ -66,6 +66,7 @@ class MessageBubble extends StatelessWidget {
         risk: message.overallRisk,
         explanation: _singleExplanation(message),
         detectedTerms: message.detectedTerms ?? const [],
+        llamaExplanation: message.llamaExplanation,
       ),
     ];
   }
@@ -248,6 +249,10 @@ class _ResultCard extends StatelessWidget {
                   .toList(),
             ),
           ],
+          if (detail.llamaExplanation != null) ...[
+            const SizedBox(height: 14),
+            _LlamaExplanation(text: detail.llamaExplanation!),
+          ],
         ],
       ),
     );
@@ -267,6 +272,47 @@ class _ResultCard extends StatelessWidget {
     }
 
     return _withOcrPrefix(detail.explanation);
+  }
+}
+
+//llama'nın yazdığı metin, kural tabanlı sonuçla karışmasın diye ayrı ve etiketli bir kutuda gösterilir.
+class _LlamaExplanation extends StatelessWidget {
+  final String text;
+
+  const _LlamaExplanation({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFE7F3EE),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Yapay zekâ açıklaması',
+            style: TextStyle(
+              color: Color(0xFF315B52),
+              fontWeight: FontWeight.w800,
+              fontSize: 12,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            text,
+            style: const TextStyle(
+              color: Color(0xFF303632),
+              fontSize: 14.5,
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 

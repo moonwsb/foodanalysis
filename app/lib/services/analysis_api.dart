@@ -58,12 +58,14 @@ class AnalysisApi {
           risk: data['celiac_sonuc']?.toString() ?? '-',
           explanation: data['celiac_aciklama']?.toString() ?? '-',
           detectedTerms: _stringList(data['celiac_bulunanlar']),
+          llamaExplanation: _optionalText(data['celiac_llama_aciklama']),
         ),
         diabetesDetail: AnalysisResultDetail(
           title: 'Diyabet',
           risk: data['diabetes_sonuc']?.toString() ?? '-',
           explanation: data['diabetes_aciklama']?.toString() ?? '-',
           detectedTerms: _stringList(data['diabetes_bulunanlar']),
+          llamaExplanation: _optionalText(data['diabetes_llama_aciklama']),
         ),
       );
     }
@@ -73,6 +75,7 @@ class AnalysisApi {
       overallRisk: data['sonuc']?.toString() ?? 'Sonuç alanı yok',
       displayText: data['aciklama']?.toString() ?? 'Açıklama alanı yok',
       detectedTerms: _stringList(data['bulunanlar']),
+      llamaExplanation: _optionalText(data['llama_aciklama']),
     );
   }
 
@@ -81,5 +84,11 @@ class AnalysisApi {
       return value.map((item) => item.toString()).toList();
     }
     return const [];
+  }
+
+  //llama açıklaması yoksa backend null gönderir, ekranda yalnızca kural tabanlı açıklama kalır.
+  String? _optionalText(dynamic value) {
+    final text = value?.toString().trim() ?? '';
+    return text.isEmpty ? null : text;
   }
 }

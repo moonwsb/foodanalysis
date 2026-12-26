@@ -45,6 +45,7 @@ class ResultMessage extends ChatMessage {
   final String overallRisk;
   final String displayText;
   final List<String>? detectedTerms;
+  final String? llamaExplanation;
   final AnalysisResultDetail? celiacDetail;
   final AnalysisResultDetail? diabetesDetail;
 
@@ -53,6 +54,7 @@ class ResultMessage extends ChatMessage {
     required this.overallRisk,
     required this.displayText,
     this.detectedTerms,
+    this.llamaExplanation,
     this.celiacDetail,
     this.diabetesDetail,
   });
@@ -63,11 +65,13 @@ class AnalysisResultDetail {
   final String risk;
   final String explanation;
   final List<String> detectedTerms;
+  final String? llamaExplanation;
 
   AnalysisResultDetail({
     required this.title,
     required this.risk,
     required this.explanation,
     required this.detectedTerms,
+    this.llamaExplanation,
   });
 }
